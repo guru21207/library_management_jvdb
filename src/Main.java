@@ -50,15 +50,15 @@ public class Main {
             System.out.println("========================================================");
             System.out.println(" Lifetime Total Issued (Static Counter): " + LibraryService.getTotalLifetimeIssued());
             System.out.println("--------------------------------------------------------");
-            System.out.println(" 1. Add Book");
-            System.out.println(" 2. Display All Books");
-            System.out.println(" 3. Search Books (Demonstrating Method Overloading)");
-            System.out.println(" 4. Register Member");
-            System.out.println(" 5. Display All Members");
-            System.out.println(" 6. Search Members");
-            System.out.println(" 7. Issue Book (Max 3 Active Loans Allowed)");
-            System.out.println(" 8. Return Book (Automated Fine Assessment)");
-            System.out.println(" 9. View Borrowing Transaction Records");
+            System.out.println(" 1.  Add Book");
+            System.out.println(" 2.  Display All Books");
+            System.out.println(" 3.  Search Books");
+            System.out.println(" 4.  Register Member");
+            System.out.println(" 5.  Display All Members");
+            System.out.println(" 6.  Search Members");
+            System.out.println(" 7.  Issue Book (Max 3 Active Loans Allowed)");
+            System.out.println(" 8.  Return Book ");
+            System.out.println(" 9.  View Borrowing Transaction Records");
             System.out.println(" 10. View System Metrics & Static Counter");
             System.out.println(" 11. Exit");
             System.out.println("========================================================");
@@ -156,11 +156,11 @@ public class Main {
      * Demonstrates Java Method Overloading by invoking different signatures of searchBooks / searchBook.
      */
     private static void searchBookMenu() throws SQLException {
-        System.out.println("\n--- Search Books (Method Overloading) ---");
-        System.out.println("1. Unified Search (matches Book ID, Title, or Author) -> searchBooks(String)");
-        System.out.println("2. Search by Title Keyword -> searchBooks(String, true)");
-        System.out.println("3. Search by Author Keyword -> searchBooks(String, false)");
-        System.out.println("4. Exact Search by Book ID -> searchBook(String)");
+        System.out.println("\n--- Search Books ---");
+        System.out.println("1. Unified Search (matches Book ID, Title, or Author) ");
+        System.out.println("2. Search by Title Keyword ");
+        System.out.println("3. Search by Author Keyword");
+        System.out.println("4. Exact Search by Book ID");
 
         int subChoice = readInt("Select search type (1-4): ");
         System.out.print("Enter search query: ");
@@ -305,13 +305,13 @@ public class Main {
 
     private static void displayMetrics() throws SQLException {
         System.out.println("\n--- System Metrics & Static Counter ---");
-        System.out.println("• Lifetime Total Books Issued (Java Static Counter): " + LibraryService.getTotalLifetimeIssued());
-        System.out.println("• Total Distinct Titles: " + bookDAO.getTotalBooksCount());
-        System.out.println("• Total Physical Copies: " + bookDAO.getTotalCopiesCount());
-        System.out.println("• Available Copies on Shelves: " + bookDAO.getAvailableCopiesCount());
-        System.out.println("• Registered Patrons: " + memberDAO.getTotalMembersCount());
-        System.out.println("• Currently Active Outstanding Loans: " + borrowDAO.getActiveLoansCount());
-        System.out.println("• Total Fines Collected: ₹" + String.format("%.2f", borrowDAO.getTotalFinesCollected()));
+        System.out.println("Lifetime Total Books Issued (Java Static Counter): " + LibraryService.getTotalLifetimeIssued());
+        System.out.println("Total Distinct Titles: " + bookDAO.getTotalBooksCount());
+        System.out.println("Total Physical Copies: " + bookDAO.getTotalCopiesCount());
+        System.out.println("Available Copies on Shelves: " + bookDAO.getAvailableCopiesCount());
+        System.out.println("Registered Patrons: " + memberDAO.getTotalMembersCount());
+        System.out.println("Currently Active Outstanding Loans: " + borrowDAO.getActiveLoansCount());
+        System.out.println("Total Fines Collected: ₹" + String.format("%.2f", borrowDAO.getTotalFinesCollected()));
     }
 
     private static int readInt(String message) {

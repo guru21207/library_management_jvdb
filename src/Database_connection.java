@@ -19,8 +19,8 @@ import java.util.Properties;
 public class Database_connection {
 
     private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/booknest";
-    private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASSWORD = "";
+    private static final String DEFAULT_USER = "your_username";
+    private static final String DEFAULT_PASSWORD = "your_password";
 
     private static String cachedUrl = null;
     private static String cachedUser = null;

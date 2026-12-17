@@ -198,13 +198,13 @@ BookNest prioritizes security and never commits plain-text database credentials 
 2. Edit `db.properties` with your local MySQL credentials:
    ```properties
    db.url=jdbc:mysql://localhost:3306/booknest
-   db.user=root
+   db.user=your_username
    db.password=your_mysql_password
    ```
 3. Alternatively, you can configure credentials using Windows PowerShell environment variables:
    ```powershell
    $env:BOOKNEST_DB_URL = "jdbc:mysql://localhost:3306/booknest"
-   $env:BOOKNEST_DB_USER = "root"
+   $env:BOOKNEST_DB_USER = "your_username"
    $env:BOOKNEST_DB_PASSWORD = "your_mysql_password"
    ```
 > `db.properties` is registered in `.gitignore` and is automatically excluded from version control.
