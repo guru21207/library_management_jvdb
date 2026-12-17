@@ -49,13 +49,13 @@ This project is structured specifically to showcase foundational and advanced Ob
 
 | OOP Concept | Project Implementation Details |
 | :--- | :--- |
-| **Classes & Objects** | Concrete entity classes: [`Book`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/Book.java), [`Member`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/Member.java), [`BorrowRecord`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/BorrowRecord.java), and [`BorrowRecordDetail`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/BorrowRecordDetail.java) instantiate tangible library objects. |
+| **Classes & Objects** | Concrete entity classes: [`Book`](src/Book.java), [`Member`](src/Member.java), [`BorrowRecord`](src/BorrowRecord.java), and [`BorrowRecordDetail`](src/BorrowRecordDetail.java) instantiate tangible library objects. |
 | **Encapsulation** | All entity fields (`bookId`, `totalCopies`, `name`, `fine`, etc.) are declared `private`. Access and mutation are mediated strictly via public getters and setters with validation rules. |
 | **Constructors** | Parameterized constructors ensure valid object instantiation in a single atomic step without leaving objects in an uninitialized state. |
 | **Static Members** | 1. **Static Field Counter (`LibraryService.totalLifetimeIssued`):** A class-level static counter that tracks total books issued across the system lifetime. Increments strictly upon successful commit of an issue transaction.<br/>2. **Static Utility Methods:** `LibraryService.calculateFine(int daysKept)` and `LibraryService.calculateDaysKept(LocalDate, LocalDate)` provide a single, shared calculation engine used across the GUI, service layer, and unit tests. |
-| **Method Overloading (Polymorphism)** | Demonstrated in [`LibraryService`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/LibraryService.java) and [`BookDAO`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/BookDAO.java):<br/>• `searchBook(String bookId)`: Exact ID lookup returning a single `Book`.<br/>• `searchBooks(String query)`: Unified multi-field search across ID, Title, and Author.<br/>• `searchBooks(String keyword, boolean searchByTitle)`: Boolean-flag overload searching specifically by title or author. |
+| **Method Overloading (Polymorphism)** | Demonstrated in [`LibraryService`](src/LibraryService.java) and [`BookDAO`](src/BookDAO.java):<br/>• `searchBook(String bookId)`: Exact ID lookup returning a single `Book`.<br/>• `searchBooks(String query)`: Unified multi-field search across ID, Title, and Author.<br/>• `searchBooks(String keyword, boolean searchByTitle)`: Boolean-flag overload searching specifically by title or author. |
 | **Object Interaction** | Seamless collaboration where `LibraryService` coordinates between `Book`, `Member`, `BorrowRecord`, and their respective DAOs during issue and return transactions. |
-| **Inheritance & Custom Components** | Demonstrated in [`UITheme`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/UITheme.java) and [`BookNestGUI`](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/src/BookNestGUI.java) where custom UI elements extend `JPanel`, `JButton`, `JTextField`, and `JFrame`. |
+| **Inheritance & Custom Components** | Demonstrated in [`UITheme`](src/UITheme.java) and [`BookNestGUI`](src/BookNestGUI.java) where custom UI elements extend `JPanel`, `JButton`, `JTextField`, and `JFrame`. |
 
 ---
 
@@ -112,10 +112,10 @@ The system uses three primary tables in the `booknest` MySQL database:
 ![BookNest ER Diagram](docs/ER_Diagram.png)
 
 > **ER Diagram Deliverables in Version Control:**
-> - High-Resolution Image: [docs/ER_Diagram.png](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/docs/ER_Diagram.png) (2400x1700 Retina 300 DPI)
-> - Scalable Vector Version: [docs/ER_Diagram.svg](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/docs/ER_Diagram.svg)
-> - Mermaid Source Code: [docs/ER_Diagram.mmd](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/docs/ER_Diagram.mmd)
-> - Detailed Entity Documentation: [docs/ER_Diagram.md](file:///c:/Users/guru2/OneDrive/Desktop/library_management_jvdb/docs/ER_Diagram.md)
+> - High-Resolution Image: [docs/ER_Diagram.png](docs/ER_Diagram.png) (2400x1700 Retina 300 DPI)
+> - Scalable Vector Version: [docs/ER_Diagram.svg](docs/ER_Diagram.svg)
+> - Mermaid Source Code: [docs/ER_Diagram.mmd](docs/ER_Diagram.mmd)
+> - Detailed Entity Documentation: [docs/ER_Diagram.md](docs/ER_Diagram.md)
 
 ---
 
@@ -211,37 +211,46 @@ BookNest prioritizes security and never commits plain-text database credentials 
 
 ---
 
-## 🗄️ MySQL Database Setup
+## MySQL Database Setup
 
-1. Open Windows PowerShell or MySQL Command Line Client.
-2. Execute the schema DDL script to create the database, tables, and constraints:
-   ```powershell
-   Get-Content database\booknest.sql | mysql -u root -p
-   ```
-3. *(Optional)* Populate initial sample data (Safe non-destructive insert):
-   ```powershell
-   java -cp "out;lib\*" DatabaseSeeder
-   ```
-   *(To wipe and reseed a disposable test environment, use: `java -cp "out;lib\*" DatabaseSeeder --reset`)*
+Run the PowerShell commands below from the project root (`library_management_jvdb`). Make sure MySQL Server is running, and configure `db.properties` or the environment variables as shown above.
+
+Create the `booknest` database and its tables by running [`database/booknest.sql`](database/booknest.sql). Use either option:
+
+- **PowerShell with the MySQL CLI on PATH**
+
+  ```powershell
+  Get-Content .\database\booknest.sql | mysql -u root -p
+  ```
+
+- **MySQL Workbench** Open the script in a SQL editor connected to your local MySQL server, then execute the whole script.
 
 ---
 
-## 🚀 How to Compile and Run (Windows PowerShell)
+## Compile and Run (Windows PowerShell)
 
-Always execute commands from the **project root folder** (`library_management_jvdb`):
+### 1. Compile the application
 
-### 1. Compile Production Java Source Code
 ```powershell
-javac -cp ".;lib\*" -d out src\*.java
+javac -encoding UTF-8 -cp "lib\*" -d out src\*.java
 ```
 
-### 2. Run the Modern Desktop GUI (Default)
+### 2. Load sample data (optional)
+
+Run the seeder after compilation. It adds sample data while preserving existing records by default.
+
+```powershell
+java -cp "out;lib\*" DatabaseSeeder
+```
+
+### 3. Launch the desktop GUI
+
 ```powershell
 java -cp "out;lib\*" Main
 ```
-*(Or directly: `java -cp "out;lib\*" BookNestGUI`)*
 
-### 3. Run the Classic Console Interface (CLI)
+For the console interface, run:
+
 ```powershell
 java -cp "out;lib\*" Main --console
 ```
@@ -250,22 +259,22 @@ java -cp "out;lib\*" Main --console
 
 ## 🧪 How to Run Tests
 
-BookNest includes two levels of verification: pure offline unit tests and live MySQL integration tests.
+BookNest includes business-logic checks and a live MySQL integration suite. Set up the schema and database credentials before running the tests.
 
 ### 1. Compile All Tests
 ```powershell
-javac -cp ".;out;lib\*" -d out test\*.java
+javac -encoding UTF-8 -cp "out;lib\*" -d out test\*.java
 ```
 
-### 2. Run Pure Business Logic Unit Tests (No Database Required)
-Validates fine calculation ($₹0$ for 7 days, $₹10$ for 12 days), inclusive days kept, model validations, and static counter behavior:
+### 2. Run the Business Logic Checks
+The member validation checks use the configured MySQL connection. The suite validates fine calculation ($₹0$ for 7 days, $₹10$ for 12 days), inclusive days kept, model validations, and static counter behavior:
 ```powershell
 java -cp "out;lib\*" TestBusinessLogic
 ```
 *Expected Result: 23 Passed, 0 Failed.*
 
 ### 3. Run Live MySQL Integration Suite
-Tests the complete end-to-end database workflow with ACID transaction rollbacks, 3-loan restriction, duplicate key rejection, and restocking:
+Run this suite against a disposable BookNest database. It creates and deletes test records while testing the end-to-end database workflow with ACID transaction rollbacks, 3-loan restriction, duplicate key rejection, and restocking:
 ```powershell
 java -cp "out;lib\*" TestIntegrationSuite
 ```
